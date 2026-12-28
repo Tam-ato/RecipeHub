@@ -1,0 +1,17 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo-data:/data/db]
+  server:
+    build: ./server
+    environment:
+      MONGO_URI: mongodb://mongo:27017/recipehub
+      JWT_SECRET: change-me
+    ports: ["4000:4000"]
+    depends_on: [mongo]
+  client:
+    build: ./client
+    ports: ["5173:5173"]
+    depends_on: [server]
+volumes:
+  mongo-data:
